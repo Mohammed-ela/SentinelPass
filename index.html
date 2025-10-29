@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html class="dark" lang="fr">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SentinelPass - Générateur de mot de passe sécurisé</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#007BFF",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#121212",
+                        "container-dark": "#1E1E1E",
+                        "input-dark": "#283039",
+                        "text-primary-dark": "#EAEAEA",
+                        "text-secondary-dark": "#888888",
+                        "border-dark": "#3b4754"
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+    <div class="relative flex min-h-screen w-full flex-col items-center justify-center p-4">
+        <div class="w-full max-w-lg rounded-xl bg-white dark:bg-container-dark p-6 sm:p-8 shadow-lg">
+            <!-- HeadlineText -->
+            <h1 class="text-slate-900 dark:text-text-primary-dark text-center text-2xl sm:text-3xl font-bold leading-tight tracking-tight">
+                SentinelPass
+            </h1>
+            <p class="text-center text-slate-600 dark:text-text-secondary-dark text-sm mt-2">
+                Générateur de mot de passe sécurisé
+            </p>
+            
+            <!-- Info Section -->
+            <div class="mt-6 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 p-4">
+                <div class="flex gap-3">
+                    <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-xl flex-shrink-0 mt-0.5">info</span>
+                    <div class="text-sm text-blue-800 dark:text-blue-300 leading-relaxed">
+                        <p class="font-semibold mb-1">Pourquoi un mot de passe robuste est crucial ?</p>
+                        <p class="text-blue-700 dark:text-blue-400">
+                            Avec l'évolution des technologies (IA, calcul haute performance), les attaques par <strong>force brute</strong> 
+                            — qui testent systématiquement toutes les combinaisons possibles — deviennent de plus en plus rapides. 
+                            Un mot de passe complexe et long est votre meilleure défense ! 🛡️
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TextField & ProgressBar -->
+            <div class="mt-8 flex flex-col gap-3">
+                <div class="relative flex w-full flex-col">
+                    <input 
+                        id="passwordField"
+                        class="form-input h-14 w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg border-none bg-slate-100 dark:bg-input-dark p-4 pr-12 text-slate-800 dark:text-text-primary-dark placeholder:text-slate-500 dark:placeholder:text-text-secondary-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 text-base font-normal leading-normal" 
+                        readonly 
+                        value="P@$$w0rdG3n3r@t3d"
+                    />
+                    <button 
+                        id="copyBtn"
+                        aria-label="Copier le mot de passe" 
+                        class="absolute right-0 top-0 flex h-14 w-14 items-center justify-center text-slate-500 dark:text-text-secondary-dark hover:text-primary transition-colors"
+                    >
+                        <span class="material-symbols-outlined text-2xl">content_copy</span>
+                    </button>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <div class="flex items-center justify-between">
+                        <span id="strengthText" class="text-sm text-slate-600 dark:text-text-secondary-dark">Force: <span class="font-semibold">Très forte</span></span>
+                    </div>
+                    <div class="rounded-full bg-slate-200 dark:bg-border-dark h-1.5 w-full overflow-hidden">
+                        <div id="strengthBar" class="h-full rounded-full bg-green-500 transition-all duration-300" style="width: 85%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 flex flex-col gap-6">
+                <!-- Slider -->
+                <div class="flex w-full flex-col items-start justify-between gap-3">
+                    <div class="flex w-full items-center justify-between">
+                        <p class="text-slate-800 dark:text-text-primary-dark text-base font-medium leading-normal">
+                            Longueur du mot de passe
+                        </p>
+                        <p id="lengthValue" class="rounded-md bg-slate-200 dark:bg-input-dark px-2 py-0.5 text-slate-800 dark:text-text-primary-dark text-sm font-semibold">
+                            16
+                        </p>
+                    </div>
+                    <div class="flex h-4 w-full items-center">
+                        <div class="relative flex-1 h-2 rounded-full bg-slate-200 dark:bg-border-dark">
+                            <div id="sliderTrack" class="absolute h-full rounded-full bg-primary" style="width: 50%;"></div>
+                            <input 
+                                type="range" 
+                                id="lengthSlider" 
+                                min="4" 
+                                max="64" 
+                                value="16" 
+                                class="absolute w-full h-full opacity-0 cursor-pointer"
+                            />
+                            <div id="sliderThumb" class="absolute pointer-events-none" style="left: 50%;">
+                                <div class="absolute -translate-x-1/2 -top-1 size-4 rounded-full bg-white ring-2 ring-primary"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ListItem Toggles -->
+                <div class="flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-slate-500 dark:text-text-secondary-dark text-2xl">text_fields</span>
+                            <p class="text-slate-800 dark:text-text-primary-dark text-base font-normal leading-normal">
+                                Majuscules (A-Z)
+                            </p>
+                        </div>
+                        <label class="relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full bg-slate-300 dark:bg-border-dark transition-colors">
+                            <input id="uppercaseToggle" checked class="peer sr-only" type="checkbox"/>
+                            <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1 peer-checked:translate-x-6"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-slate-500 dark:text-text-secondary-dark text-2xl">lowercase</span>
+                            <p class="text-slate-800 dark:text-text-primary-dark text-base font-normal leading-normal">
+                                Minuscules (a-z)
+                            </p>
+                        </div>
+                        <label class="relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full bg-slate-300 dark:bg-border-dark transition-colors">
+                            <input id="lowercaseToggle" checked class="peer sr-only" type="checkbox"/>
+                            <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1 peer-checked:translate-x-6"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-slate-500 dark:text-text-secondary-dark text-2xl">pin</span>
+                            <p class="text-slate-800 dark:text-text-primary-dark text-base font-normal leading-normal">
+                                Nombres (0-9)
+                            </p>
+                        </div>
+                        <label class="relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full bg-slate-300 dark:bg-border-dark transition-colors">
+                            <input id="numbersToggle" checked class="peer sr-only" type="checkbox"/>
+                            <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1 peer-checked:translate-x-6"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-slate-500 dark:text-text-secondary-dark text-2xl">alternate_email</span>
+                            <p class="text-slate-800 dark:text-text-primary-dark text-base font-normal leading-normal">
+                                Symboles (!@#$%^&*)</p>
+                        </div>
+                        <label class="relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full bg-slate-300 dark:bg-border-dark transition-colors">
+                            <input id="symbolsToggle" class="peer sr-only" type="checkbox"/>
+                            <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1 peer-checked:translate-x-6"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined text-slate-500 dark:text-text-secondary-dark text-2xl">visibility_off</span>
+                            <p class="text-slate-800 dark:text-text-primary-dark text-base font-normal leading-normal">
+                                Exclure les similaires (i, l, 1, O, 0)
+                            </p>
+                        </div>
+                        <label class="relative inline-flex h-6 w-11 cursor-pointer items-center rounded-full bg-slate-300 dark:bg-border-dark transition-colors">
+                            <input id="excludeSimilarToggle" class="peer sr-only" type="checkbox"/>
+                            <span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1 peer-checked:translate-x-6"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Primary Button -->
+            <div class="mt-8">
+                <button 
+                    id="generateBtn"
+                    class="flex w-full h-12 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-base font-semibold text-white shadow-sm transition-all hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                    <span>Générer un nouveau mot de passe</span>
+                    <span class="material-symbols-outlined">autorenew</span>
+                </button>
+            </div>
+            
+            <!-- Toast Notification -->
+            <div 
+                id="toast" 
+                class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform transition-all duration-300 translate-y-20 opacity-0"
+            >
+                ✓ Mot de passe copié !
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+
